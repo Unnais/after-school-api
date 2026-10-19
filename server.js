@@ -1,12 +1,12 @@
 require('dotenv').config(); // Load variables from the .env file into process.env
 const express = require('express'); // Import Express, the web server framework
 const cors = require('cors'); // Import CORS, which lets other websites (our Vue app) call this server
-const { MongoClient } = require('mongodb'); // Import the native MongoDB driver's connection tool
+const { MongoClient, ObjectId } = require('mongodb'); // Import the MongoDB connection tool, plus ObjectId to match MongoDB's _id values
 const path = require('path'); // Import Node's built-in path tool for building file paths
 
 const app = express(); // Create the Express app (this is our server)
 app.use(cors()); // Run CORS on every request so the browser doesn't block our front-end
-app.use(express.json()); // Parse JSON request bodies into req.body (needed for POST and PUT later)
+app.use(express.json()); // Parse JSON request bodies into req.body (needed for POST and PUT)
 
 // Logger middleware: prints every request to the console
 app.use((req, res, next) => { // This function runs on every request; next passes control onward
@@ -36,9 +36,19 @@ app.get('/lessons', async (req, res) => { // Handle GET requests to /lessons (as
   const lessons = await db.collection('lessons').find({}).toArray(); // Wait for all lesson documents, as an array
   res.json(lessons); // Send the array back to the client as JSON
 }); // End of the GET /lessons route
+
 // POST /orders: saves a new order to the orders collection
 app.post('/orders', async (req, res) => { // Handle POST requests to /orders
-    const order = req.body; // The order the front-end sent (parsed by express.json)
-    const result = await db.collection('orders').insertOne(order); // Save it as a new document
-    res.status(201).json({ message: 'Order saved', id: result.insertedId }); // 201 means "created"; send back the new id
-  }); // End of the POST /orders route
+  const order = req.body; // The order the front-end sent (parsed by express.json)
+  const result = await db.collection('orders').insertOne(order); // Save it as a new document
+  res.status(201).json({ message: 'Order saved', id: result.insertedId }); // 201 means "created"; send back the new id
+}); // End of the POST /orders route
+
+// PUT /lessons/:id: updates any attribute(s) of one lesson
+app.put('/lessons/:id', async (req, res) => { // :id is a placeholder for the lesson's _id in the URL
+  const result = await db.collection('lessons').updateOne( // Update the first document that matches
+    { _id: new ObjectId(req.params.id) }, // Filter: convert the id string from the URL into an ObjectId
+    { $set: req.body } // Set whatever fields the client sent (e.g. { "space": 3 })
+  ); // End of updateOne
+  res.json({ matched: result.matchedCount, modified: result.modifiedCount }); // Report how many documents matched and changed
+}); // End of the PUT route
