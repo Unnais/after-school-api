@@ -62,3 +62,17 @@ app.get('/enrolment/:lessonid', async (req, res) => { // :lessonid is the lesson
   const startingSpaces = 5; // Every lesson starts with 5 spaces
   res.json({ lessonId: lesson._id, topic: lesson.topic, enrolment: startingSpaces - lesson.space }); // Purchased = starting spaces minus spaces left
 }); // End of the enrolment route
+
+// GET /search?q=text: returns lessons where the text appears in subject, location, price or spaces
+app.get('/search', async (req, res) => { // Handle GET requests to /search; the text comes in the URL as ?q=...
+  const q = (req.query.q || '').toString().trim().toLowerCase(); // Read the search text, make it lowercase
+  const lessons = await db.collection('lessons').find({}).toArray(); // Get every lesson
+  if (!q) { return res.json(lessons); } // No search text: return all lessons
+  const results = lessons.filter(lesson => // Keep only lessons that match
+    lesson.topic.toLowerCase().includes(q) || // Subject contains the text
+    lesson.location.toLowerCase().includes(q) || // Location contains the text
+    String(lesson.price).includes(q) || // Price (a number) turned into text, then checked
+    String(lesson.space).includes(q) // Spaces (a number) turned into text, then checked
+  ); // End of filter
+  res.json(results); // Send the matching lessons back as JSON
+}); // End of the search route
