@@ -52,3 +52,13 @@ app.put('/lessons/:id', async (req, res) => { // :id is a placeholder for the le
   ); // End of updateOne
   res.json({ matched: result.matchedCount, modified: result.modifiedCount }); // Report how many documents matched and changed
 }); // End of the PUT route
+
+// GET /enrolment/:lessonid: returns how many spaces have been purchased for one lesson
+app.get('/enrolment/:lessonid', async (req, res) => { // :lessonid is the lesson's _id from the URL
+  const lesson = await db.collection('lessons').findOne({ _id: new ObjectId(req.params.lessonid) }); // Find that one lesson
+  if (!lesson) { // If no lesson has that id
+    return res.status(404).json({ error: 'Lesson not found' }); // Reply with a clear 404 error
+  }
+  const startingSpaces = 5; // Every lesson starts with 5 spaces
+  res.json({ lessonId: lesson._id, topic: lesson.topic, enrolment: startingSpaces - lesson.space }); // Purchased = starting spaces minus spaces left
+}); // End of the enrolment route
