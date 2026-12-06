@@ -76,3 +76,20 @@ app.get('/search', async (req, res) => { // Handle GET requests to /search; the 
   ); // End of filter
   res.json(results); // Send the matching lessons back as JSON
 }); // End of the search route
+
+// GET /teachers: returns every teacher as JSON
+app.get('/teachers', async (req, res) => { // Handle GET requests to /teachers
+  const teachers = await db.collection('teachers').find({}).toArray(); // Get all teacher documents as an array
+  res.json(teachers); // Send them back as JSON
+}); // End of the GET /teachers route
+
+// GET /teachers/:id/lessons: returns all lessons taught by one teacher
+app.get('/teachers/:id/lessons', async (req, res) => { // :id is the teacher's _id from the URL
+  const teacher = await db.collection('teachers').findOne({ _id: new ObjectId(req.params.id) }); // Find that one teacher
+  if (!teacher) { // If no teacher has that id
+    return res.status(404).json({ error: 'Teacher not found' }); // Reply with a clear 404 error
+  }
+  const ids = teacher.lessonIds.map(id => new ObjectId(id)); // Convert each stored text id into an ObjectId
+  const lessons = await db.collection('lessons').find({ _id: { $in: ids } }).toArray(); // Find lessons whose _id is in that list
+  res.json(lessons); // Send the teacher's lessons back as JSON
+}); // End of the teacher lessons route
