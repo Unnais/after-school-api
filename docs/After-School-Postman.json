@@ -1,0 +1,194 @@
+{
+  "info": {
+    "_postman_id": "03fe550c-e1e4-4bb5-b7ca-defa3cae2e5f",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58925502",
+    "_collection_link": "https://go.postman.co/collection/58925502-03fe550c-e1e4-4bb5-b7ca-defa3cae2e5f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET all lessons",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m01102301-after-school.onrender.com/lessons",
+          "protocol": "https",
+          "host": [
+            "m01102301-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "lessons"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "POST new order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"phone\": \"0501234567\",\n  \"lessonIDs\": [\"6acceb2ae5d7f139b9bf5620\"],\n  \"spaces\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m01102301-after-school.onrender.com/orders",
+          "protocol": "https",
+          "host": [
+            "m01102301-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT update lesson",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"space\": 5 }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m01102301-after-school.onrender.com/lessons/6acceb2ae5d7f139b9bf5620",
+          "protocol": "https",
+          "host": [
+            "m01102301-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "lessons",
+            "6acceb2ae5d7f139b9bf5620"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET enrolment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m01102301-after-school.onrender.com/enrolment/6acceb2ae5d7f139b9bf5620",
+          "protocol": "https",
+          "host": [
+            "m01102301-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "enrolment",
+            "6acceb2ae5d7f139b9bf5620"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m01102301-after-school.onrender.com/search?q=math",
+          "protocol": "https",
+          "host": [
+            "m01102301-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "math"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET teacher lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m01102301-after-school.onrender.com/teachers/6b10953039103ba264a61fa6/lessons",
+          "protocol": "https",
+          "host": [
+            "m01102301-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "teachers",
+            "6b10953039103ba264a61fa6",
+            "lessons"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET teachers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m01102301-after-school.onrender.com/teachers",
+          "protocol": "https",
+          "host": [
+            "m01102301-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "teachers"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
