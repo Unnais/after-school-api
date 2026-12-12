@@ -1,0 +1,40 @@
+[
+  {
+    "_id": "6b10953039103ba264a61fa6",
+    "firstName": "Sarah",
+    "lastName": "Ahmed",
+    "lessonIds": [
+      "6acceb2ae5d7f139b9bf5620",
+      "6acceb2ae5d7f139b9bf5622"
+    ]
+  },
+  {
+    "_id": "6b10953039103ba264a61fa7",
+    "firstName": "James",
+    "lastName": "Carter",
+    "lessonIds": [
+      "6acceb2ae5d7f139b9bf5621",
+      "6acceb2ae5d7f139b9bf5627"
+    ]
+  },
+  {
+    "_id": "6b10953039103ba264a61fa8",
+    "firstName": "Priya",
+    "lastName": "Patel",
+    "lessonIds": [
+      "6acceb2ae5d7f139b9bf5623",
+      "6acceb2ae5d7f139b9bf5629",
+      "6acceb2ae5d7f139b9bf5624"
+    ]
+  },
+  {
+    "_id": "6b10953039103ba264a61fa9",
+    "firstName": "Omar",
+    "lastName": "Hassan",
+    "lessonIds": [
+      "6acceb2ae5d7f139b9bf5625",
+      "6acceb2ae5d7f139b9bf5626",
+      "6acceb2ae5d7f139b9bf5628"
+    ]
+  }
+]
